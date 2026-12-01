@@ -104,6 +104,15 @@ const runMatrix = runs.map(r => ({
     "data-evidence": "1",
   },
 }));
+// 一张图里有多个节点时，按节点逐个归类地区
+const photoRegionKeys = (t: (typeof TEST_PHOTOS)[number]) =>
+  [
+    ...new Set(
+      (t.nodes ? t.nodes.map(n => n.nodeRegion) : [t.nodeRegion])
+        .concat(t.kind === "latency" ? t.nodeRegion.split("、") : [])
+        .map(r => regionKey(r))
+    ),
+  ].filter((k): k is NonNullable<typeof k> => k !== null);
 const nodeRegionsOf = (c: (typeof NODE_CHECKS)[number]) =>
   [
     ...new Set(
@@ -331,8 +340,8 @@ const field =
                 data-filter-item="aux"
                 data-kind="speed"
                 data-brand={t.brandSlug}
-                data-regions={regionKey(t.nodeRegion) ?? ""}
-                data-evidence="1"
+                data-regions={photoRegionKeys(t).join(" ")}
+                data-evidence={t.evidence.length > 0 ? "1" : "0"}
               >
                 <TestPhotoCard photo={t} brandName={nameOf(t.brandSlug)} />
               </div>

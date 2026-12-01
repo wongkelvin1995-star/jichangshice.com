@@ -80,6 +80,7 @@ const {
 const path = `/airports/${p.slug}/`;
 const checks = nodeChecksOf(p.slug);
 const photos = photosOf(p.slug);
+const ogPhoto = photos.find(t => t.verified) ?? photos[0];
 const crumbs = [{ name: "机场目录", href: "/airports/" }, { name: p.name }];
 const Analysis = analysis ? (await render(analysis)).Content : null;
 
@@ -162,12 +163,12 @@ const statLine = brandStatsText(
   description={description}
   canonicalPath={path}
   noindex={noindex}
-  ogImage={photos[0]?.src}
-  ogImageAlt={photos[0]
-    ? `${p.name}机场实测图：${photos[0].date} ${photos[0].nodeRegion}节点测速汇总`
+  ogImage={ogPhoto?.src}
+  ogImageAlt={ogPhoto
+    ? `${p.name}机场实测图：${ogPhoto.date} ${ogPhoto.nodeRegion}节点测速汇总`
     : undefined}
-  ogImageSize={photos[0]
-    ? { width: photos[0].width, height: photos[0].height }
+  ogImageSize={ogPhoto
+    ? { width: ogPhoto.width, height: ogPhoto.height }
     : undefined}
   ogType={analysis ? "article" : "website"}
   jsonLd={[

@@ -29,7 +29,8 @@ import { TEST_PHOTOS } from "@/data/test-photos";
 import { photoVariants, toSrcset } from "@/utils/photoVariants";
 
 const providers = await getProviders();
-const latestPhoto = TEST_PHOTOS[0];
+// 只取已核验（计入统计）的实测图；只有汇总图的自测参考图不在首页当作“最新速度实测”
+const latestPhoto = TEST_PHOTOS.find(t => t.verified && t.kind !== "latency");
 // 首页缩略图只显示 56 像素宽：用小尺寸副本（≤480 宽），没有副本时退回原图
 const thumb = latestPhoto
   ? (() => {

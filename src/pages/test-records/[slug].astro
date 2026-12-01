@@ -49,6 +49,16 @@ export async function getStaticPaths() {
 const { p, rs, own, siblings, topic } = Astro.props;
 const checks = nodeChecksOf(p.slug);
 const photos = photosOf(p.slug);
+// 已核验的实测图（计入速度实测）和只有汇总图的自测参考图分开展示；OG 图优先用已核验的
+const verifiedPhotos = photos.filter(t => t.verified);
+const referencePhotos = photos.filter(t => !t.verified);
+const ogPhoto = verifiedPhotos[0] ?? photos[0];
+const photoCaption = (t: (typeof photos)[number]) =>
+  t.kind === "latency"
+    ? `${p.name} ${t.date} 客户端节点延迟汇总（${t.nodeRegion}），原始截图未公开，仅作参考`
+    : t.nodes
+      ? `${p.name} ${t.date} ${t.nodes.map(n => `${n.nodeRegion}下载 ${n.downloadMbps} Mbps / 延迟 ${n.latencyMs} ms`).join("、")}${t.verified ? "" : "（自测参考，原始截图未公开）"}`
+      : `${p.name} ${t.date} ${t.nodeRegion}节点：下载 ${t.downloadMbps} Mbps、上传 ${t.uploadMbps} Mbps、延迟 ${t.latencyMs} ms${t.verified ? "" : "（自测参考，原始截图未公开）"}`;
 const allRecords = await getTestRecords();
 // 三类数据分开统计：速度实测（条）、节点在线状态核验（条）、公开测速参考（批）
 const counts = { speed: own.length, node: checks.length, public: rs.length };
@@ -131,12 +141,12 @@ const nodeMatrix = checks.map(c => ({
   title={`${p.name}测速记录：${statsText ?? "暂无测速记录"}｜${config.site.title}`}
   description={description}
   canonicalPath={path}
-  ogImage={photos[0]?.src}
-  ogImageAlt={photos[0]
-    ? `${p.name}机场实测图：${photos[0].date} ${photos[0].nodeRegion}节点测速汇总`
+  ogImage={ogPhoto?.src}
+  ogImageAlt={ogPhoto
+    ? `${p.name}机场实测图：${ogPhoto.date} ${ogPhoto.nodeRegion}节点测速汇总`
     : undefined}
-  ogImageSize={photos[0]
-    ? { width: photos[0].width, height: photos[0].height }
+  ogImageSize={ogPhoto
+    ? { width: ogPhoto.width, height: ogPhoto.height }
     : undefined}
   jsonLd={[
     breadcrumbJsonLd(crumbs, path),
@@ -144,8 +154,8 @@ const nodeMatrix = checks.map(c => ({
       "@context": "https://schema.org",
       "@type": "ImageObject",
       contentUrl: new URL(t.src, config.site.url).href,
-      name: `${p.name}机场实测图 · ${t.nodeRegion}节点（${t.date}）`,
-      caption: `${p.name} ${t.date} ${t.nodeRegion}节点：下载 ${t.downloadMbps} Mbps、上传 ${t.uploadMbps} Mbps、延迟 ${t.latencyMs} ms`,
+      name: `${p.name}机场${t.verified ? "实测图" : "自测参考图"} · ${t.nodeRegion}节点（${t.date}）`,
+      caption: photoCaption(t),
       width: t.width,
       height: t.height,
       datePublished: t.publishedAt,
@@ -234,18 +244,38 @@ const nodeMatrix = checks.map(c => ({
                   caption={`${p.name}速度实测资料完整度`}
                 />
               </div>
-              {photos.length > 0 && (
+              {verifiedPhotos.length > 0 && (
                 <div
                   id="test-photos"
                   class="grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5"
                 >
-                  {photos.map(t => (
+                  {verifiedPhotos.map(t => (
                     <TestPhotoCard
                       photo={t}
                       brandName={p.name}
                       headingLevel="h3"
                     />
                   ))}
+                </div>
+              )}
+              {referencePhotos.length > 0 && (
+                <div id="reference-photos" class="scroll-mt-24">
+                  <h3 class="font-bold">
+                    自测参考图（{referencePhotos.length} 张，未计入上面的{" "}
+                    {own.length} 条）
+                  </h3>
+                  <p class="text-muted-foreground mt-1 text-xs leading-relaxed">
+                    站长自己测的，但只有排版后的汇总图，没有公开测速页或客户端的原始截图，本站没法逐项核对，所以标为参考、不计入速度实测统计；原始截图补上并核对后会转为实测记录。
+                  </p>
+                  <div class="mt-3 grid grid-cols-[minmax(0,1fr)] gap-5">
+                    {referencePhotos.map(t => (
+                      <TestPhotoCard
+                        photo={t}
+                        brandName={p.name}
+                        headingLevel="h4"
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
