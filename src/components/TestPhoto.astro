@@ -71,9 +71,17 @@ const rows: [string, string][] = [
       }节点（{t.date}）
     </H>
     {
-      t.verified ? (
+      t.verified && t.evidence.length > 0 ? (
         <p class="mt-1 text-xs font-semibold text-orange-700">
           站长实测 · 附原始测速截图（出口 IP 已打码）
+        </p>
+      ) : t.verified ? (
+        <p class="mt-1 text-xs font-semibold text-orange-700">
+          站长实测 · 已计入速度实测
+          <span class="text-muted-foreground font-normal">
+            {" "}
+            · 原始截图未公开，数值转录自汇总图
+          </span>
         </p>
       ) : (
         <p class="mt-1 text-xs font-semibold">
@@ -198,10 +206,12 @@ const rows: [string, string][] = [
       ) : (
         <p class="mt-4 text-xs">
           <span class="font-semibold">原始截图：</span>
-          <span class="status-pending">待补</span>
+          <span class="status-pending">未公开</span>
           <span class="text-muted-foreground">
             {" "}
-            原始测速页 / 客户端截图未公开，补上并核对后才计入统计。
+            {t.verified
+              ? "只有排版后的汇总图，站长确认数值来自客户端真实测速；原始测速页截图未公开。"
+              : "原始测速页 / 客户端截图未公开，这条只作参考、不计入统计。"}
           </span>
         </p>
       )

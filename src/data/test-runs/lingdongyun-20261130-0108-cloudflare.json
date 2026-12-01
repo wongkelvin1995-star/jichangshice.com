@@ -1,0 +1,38 @@
+{
+  "id": "lingdongyun-20261130-0108-cloudflare",
+  "brandSlug": "lingdongyun",
+  "nodeRegion": "新加坡",
+  "nodeName": null,
+  "testedAt": "2026-11-30T01:08:44+08:00",
+  "timeNote": null,
+  "downloadMbps": 104,
+  "uploadMbps": 50.9,
+  "latencyMs": 23.2,
+  "jitterMs": 3.84,
+  "packetLossPct": 0,
+  "tool": "cloudflare",
+  "toolName": "Cloudflare Speed Test（图上标注 90th percentile，IPv4）",
+  "dataSource": "screenshot",
+  "evidenceUrl": null,
+  "evidenceFiles": [
+    {
+      "path": "/evidence/lingdongyun-4nodes-2026-11-30/summary.webp",
+      "public": true,
+      "kind": "other"
+    }
+  ],
+  "server": "Singapore",
+  "isp": null,
+  "location": "中国大陆 · 广东省广州市天河区",
+  "bandwidth": null,
+  "device": null,
+  "client": null,
+  "protocol": null,
+  "notes": "穿云套餐。下载时延迟 35.7 ms、上传时延迟 23.7 ms；下载时抖动 12.2 ms、上传时抖动 11.7 ms；工具场景评分 流媒体 4/5、游戏 4/5、视频通话 4/5。同一张汇总图上还有日本、美国、香港三个节点，各自单独一条记录。",
+  "importedAt": "2026-12-02T00:05:00+08:00",
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-02T00:05:00+08:00",
+    "notes": "站长确认数值来自自己在客户端连上节点后的真实测速；只有由 AI 根据站长截图排版的汇总图，没有测速结果页原始截图，本站对照汇总图逐项核对下载、上传、延迟、抖动、丢包与服务器。运营商、宽带图上没有，待验证。"
+  }
+}

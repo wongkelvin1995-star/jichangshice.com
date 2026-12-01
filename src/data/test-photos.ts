@@ -61,8 +61,9 @@ export type TestPhoto = {
   /** 原始测速截图（已打码）；为空表示原始截图未公开 */
   evidence: string[];
   /**
-   * 是否已对照原始截图核验并计入「速度实测」统计（对应 src/data/test-runs/ 里的 verified 记录）。
-   * false：只有汇总图、原始截图未公开，页面上标为参考，不计入统计。
+   * 是否计入「速度实测」统计（对应 src/data/test-runs/ 里的 verified 记录）。
+   * evidence 为空而 verified 为 true 时，页面上写明“原始截图未公开，数值转录自汇总图”。
+   * false：没有测速数值（如只有客户端延迟）或站长未确认，页面上标为参考，不计入统计。
    */
   verified: boolean;
   /** 汇总图是怎么来的（例如由 AI 根据站长截图排版）；没有特别说明时省略 */
@@ -76,7 +77,7 @@ export const TEST_PHOTOS: TestPhoto[] = [
     brandSlug: "lingdongyun",
     date: "2026-11-30",
     time: "10:40",
-    publishedAt: "2026-12-01T23:50:00+08:00",
+    publishedAt: "2026-12-02T00:05:00+08:00",
     src: "/images/tests/lingdongyun-sg-2026-11-30.webp",
     width: 1448,
     height: 1086,
@@ -105,17 +106,17 @@ export const TEST_PHOTOS: TestPhoto[] = [
       { label: "运营商 / 宽带", value: "待验证（图上没有）" },
     ],
     evidence: [],
-    verified: false,
+    verified: true,
     imageOrigin:
       "站长截图后由 AI 排版成汇总图；图上的「延迟（平均）」和「测试结论」文字是排版时生成的，本站只转录数值",
-    note: "单次测试，数值转录自汇总图，原始测速结果页截图未公开，核对前不计入速度实测统计；连通性只表示能连上，不代表流媒体或账号地区解锁。",
+    note: "单次测试，站长确认数值来自客户端真实测速，本站对照汇总图核对，原始测速结果页截图未公开；与同日 01:08 的新加坡节点 104 Mbps 相差近 9 倍，站长说明是测试时段不同；连通性只表示能连上，不代表流媒体或账号地区解锁。",
   },
   {
     id: "lingdongyun-4nodes-2026-11-30",
     brandSlug: "lingdongyun",
     date: "2026-11-30",
     time: "01:08–01:15",
-    publishedAt: "2026-12-01T23:50:00+08:00",
+    publishedAt: "2026-12-02T00:05:00+08:00",
     src: "/images/tests/lingdongyun-4nodes-2026-11-30.webp",
     width: 1600,
     height: 1729,
@@ -208,10 +209,10 @@ export const TEST_PHOTOS: TestPhoto[] = [
       { label: "运营商 / 宽带", value: "待验证（图上没有）" },
     ],
     evidence: [],
-    verified: false,
+    verified: true,
     imageOrigin:
       "站长对四个节点各测一次 Cloudflare Speed Test 并截图，由 AI 排版成一张汇总图；图上「综合最优」「亚太稳定」一类标签是排版时生成的，本站只转录数值",
-    note: "四个节点各测一次，不是晚高峰数据；数值转录自汇总图，原始测速结果页截图未公开，核对前不计入速度实测统计；香港节点丢包率图上写「未测出」。",
+    note: "四个节点各测一次（计 4 条速度实测），不是晚高峰数据；站长确认数值来自客户端真实测速，本站对照汇总图核对，原始测速结果页截图未公开；香港节点丢包率图上写「未测出」。",
   },
   {
     id: "lingdongyun-latency-2026-11-29",
@@ -219,7 +220,7 @@ export const TEST_PHOTOS: TestPhoto[] = [
     kind: "latency",
     date: "2026-11-29",
     time: null,
-    publishedAt: "2026-12-01T23:50:00+08:00",
+    publishedAt: "2026-12-02T00:05:00+08:00",
     src: "/images/tests/lingdongyun-latency-2026-11-29.webp",
     width: 1024,
     height: 768,

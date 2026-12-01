@@ -20,7 +20,7 @@ export const STAT_KINDS = {
   speed: {
     label: "速度实测",
     unit: "条",
-    hint: "站长连上节点后实际测速，附原始截图，已核验",
+    hint: "站长连上节点后实际测速并逐项核对；有原始截图的附截图，没有的注明",
   },
   node: {
     label: "节点在线状态核验",

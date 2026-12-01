@@ -142,7 +142,11 @@ const hasJitter = runs.some(r => r.jitterMs !== null);
                     rel="noopener"
                     class="text-accent-strong block py-1 underline underline-offset-2"
                   >
-                    {f.kind === "screenshot" ? "测速截图" : "导出文件"}
+                    {f.kind === "screenshot"
+                      ? "测速截图"
+                      : f.kind === "export"
+                        ? "导出文件"
+                        : "汇总图（原始截图未公开）"}
                   </a>
                 ))}
               {!r.evidenceUrl && !r.evidenceFiles.some(f => f.public) && (

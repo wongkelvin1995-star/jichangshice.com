@@ -37,7 +37,7 @@
 | --- | --- | --- |
 | 机场资料页 | 34 家 | [机场目录](https://jichangshice.com.cn/airports/) |
 | 套餐档位 | 326 档（51 档已对照结算页核验） | [套餐比较](https://jichangshice.com.cn/compare/) |
-| 速度实测 | 4 条（灵动云，每条附原始截图） | [测试档案](https://jichangshice.com.cn/test-records/) |
+| 速度实测 | 9 条（灵动云；10-23 的 4 条附原始截图，11-30 的 5 条只有汇总图） | [测试档案](https://jichangshice.com.cn/test-records/) |
 | 节点在线状态核验 | 1 条（灵动云 57 个节点在线；只说明节点在线，不代表速度） | [测试档案](https://jichangshice.com.cn/test-records/) |
 | 公开测速参考 | 37 批，涉及 21 家机场，他人公开发布的数据，本站只核对来源 | [测试档案](https://jichangshice.com.cn/test-records/) |
 | 教程文章 | 30 篇 | [新手教程](https://jichangshice.com.cn/guides/) |

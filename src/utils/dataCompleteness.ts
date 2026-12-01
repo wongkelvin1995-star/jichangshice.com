@@ -165,20 +165,29 @@ export function runFields(r: TestRun): FieldState[] {
     r.server
       ? { key: "server", label: "测速服务器", status: "ok", value: r.server }
       : { key: "server", label: "测速服务器", status: "pending", value: null },
-    evidenceCount > 0
+    evidenceCount > 0 &&
+    r.evidenceFiles.some(f => f.public && f.kind !== "other")
       ? {
           key: "evidence",
           label: "原始截图",
           status: "ok",
           value: `${evidenceCount} 份原始证据（${DATA_SOURCE_LABEL[r.dataSource]}）`,
         }
-      : {
-          key: "evidence",
-          label: "原始截图",
-          status: "pending",
-          value: null,
-          note: "原件存档未公开",
-        },
+      : evidenceCount > 0
+        ? {
+            key: "evidence",
+            label: "原始截图",
+            status: "partial",
+            value: "只有汇总图，原始截图未公开",
+            note: "站长确认数值来自真实测速，本站对照汇总图核对",
+          }
+        : {
+            key: "evidence",
+            label: "原始截图",
+            status: "pending",
+            value: null,
+            note: "原件存档未公开",
+          },
     { key: "source", label: "来源", status: "ok", value: "本站站长自测" },
   ];
 }
