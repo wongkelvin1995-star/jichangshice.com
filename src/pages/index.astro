@@ -72,7 +72,7 @@ const guideHeadings = guide
 const latest = posts.filter(p => p !== guide).slice(0, 6);
 const year = new Date().getFullYear();
 
-const homeDescription = `机场实测（也称机场测试）公开机场测速数据：${statPhrase("speed", stats.speed)}、${statPhrase("node", stats.node)}、${statPhrase("public", stats.public)}，每条写明测试地点、工具和原始证据；附在线机场测速工具，并整理 ${providers.length} 家机场的套餐价格与每 GB 成本；还有测试方法、新手教程、客户端配置和故障排查指南。`;
+const homeDescription = `机场实测（也称机场测试）公开机场测速数据：${statPhrase("speed", stats.speed)}、${statPhrase("node", stats.node)}、${statPhrase("public", stats.public)}，每条写明测试地点、工具和原始证据；附在线机场测速工具（节点测速），并整理 ${providers.length} 家机场测评、套餐价格与每 GB 成本；还有测试方法、新手教程和故障排查指南。`;
 
 const tools = [
   {
@@ -350,7 +350,9 @@ const homeFaq = [
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <p class="eyebrow">编辑精选 · {featured.length} 家 · 编辑顺序</p>
-          <h2 id="picks" class="section-title mt-1">精选机场与关键套餐资料</h2>
+          <h2 id="picks" class="section-title mt-1">
+            精选机场测评与关键套餐资料
+          </h2>
           <p class="text-muted-foreground mt-1.5 text-sm leading-relaxed">
             按编辑安排的顺序排列，<strong class="text-foreground"
               >不是测速排名</strong

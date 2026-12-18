@@ -29,13 +29,13 @@ const listingOnly = providers.filter(p => !p.hasProfile);
 ---
 
 <Layout
-  title={`机场目录：${providers.length} 个机场品牌资料、价格与测评入口｜${config.site.title}`}
-  description={`机场实测收录的 ${providers.length} 个机场品牌目录，包括灵动云、暮光加速、微风网络、飞猫云、大佬云等，每个品牌汇总历史套餐、月付起步价、线路资料与购买前须知；目录顺序是编辑安排，不是测速或稳定性排名，可以从这里进入各品牌资料页，或先按预算筛选套餐，价格以官网结算页为准。`}
+  title={`机场测评目录：${providers.length} 家机场测评、套餐价格与测速记录入口｜${config.site.title}`}
+  description={`机场测评目录：机场实测收录的 ${providers.length} 家机场测评，包括灵动云、暮光加速、微风网络、飞猫云、大佬云等，每家汇总历史套餐、月付起步价、线路资料与购买前须知；目录顺序是编辑安排，不是测速或稳定性排名，可以从这里进入各品牌资料页，或先按预算筛选套餐，价格以官网结算页为准。`}
   canonicalPath={path}
   jsonLd={[
     breadcrumbJsonLd(crumbs, path),
     itemListJsonLd(
-      "机场目录",
+      "机场测评目录",
       withProfile.map(p => ({ name: p.name, url: `/airports/${p.slug}/` }))
     ),
   ]}
@@ -45,10 +45,10 @@ const listingOnly = providers.filter(p => !p.hasProfile);
       <div class="app-layout relative py-8 sm:py-10">
         <Breadcrumbs items={crumbs} />
         <h1 class="text-[1.8rem] font-black tracking-tight sm:text-[2.4rem]">
-          机场目录
+          机场测评目录
         </h1>
         <p class="text-muted-foreground mt-3 max-w-3xl leading-relaxed">
-          收录 {providers.length} 个机场品牌，{
+          收录 {providers.length} 家机场测评，{
             withProfile.length === providers.length
               ? "每个品牌都有历史套餐资料和独立资料页"
               : `其中 ${withProfile.length} 个有历史套餐资料和独立资料页`
